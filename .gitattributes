@@ -1,0 +1,7 @@
+# Ensure binary files are not corrupted by line ending conversions (LF/CRLF)
+*.jpeg binary
+*.jpg binary
+*.png binary
+*.webp binary
+*.gif binary
+*.ico binary
