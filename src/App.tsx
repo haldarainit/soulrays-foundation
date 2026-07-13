@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { metadata, programs, team, serviceAreas, galleryItems } from './data';
+import { base64Images } from './images';
 import InteractiveMap from './components/InteractiveMap';
 import DonationPanel from './components/DonationPanel';
 import GallerySection from './components/GallerySection';
@@ -301,7 +302,7 @@ export default function App() {
                 {/* Prime Hero Image - Brahmaputra Landscape representing Assam */}
                 <div className="relative rounded-3xl overflow-hidden border-4 border-white shadow-2xl aspect-4/3 bg-emerald-950">
                   <img
-                    src="/ngo_images/WhatsApp_Image_2026-07-13_at_3.07.39_PM.jpeg"
+                    src={base64Images["/ngo_images/WhatsApp_Image_2026-07-13_at_3.07.39_PM.jpeg"] || "/ngo_images/WhatsApp_Image_2026-07-13_at_3.07.39_PM.jpeg"}
                     alt="Scenic view of rural Assam village at sunrise"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover"

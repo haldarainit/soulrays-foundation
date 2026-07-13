@@ -1,4 +1,5 @@
 import { Program, ServiceArea, GalleryItem, TeamMember, OrgMetadata } from './types';
+import { base64Images } from './images';
 
 export const metadata: OrgMetadata = {
   name: "Soulrays Social Foundation",
@@ -17,7 +18,7 @@ export const metadata: OrgMetadata = {
   reg80G: "Provisionally registered (AY 2026-27 to 2028-29)"
 };
 
-export const programs: Program[] = [
+const rawPrograms: Program[] = [
   {
     id: "medical",
     title: "Medical Camps",
@@ -56,6 +57,11 @@ export const programs: Program[] = [
   }
 ];
 
+export const programs: Program[] = rawPrograms.map(p => ({
+  ...p,
+  image: base64Images[p.image] || p.image
+}));
+
 export const serviceAreas: ServiceArea[] = [
   { name: "Nagaon", lat: 26.3503, lng: 92.7030, district: "Nagaon", description: "Headquarters & Central Coordination Hub" },
   { name: "Mahguri", lat: 26.3023, lng: 92.6854, district: "Nagaon", description: "Medical Camps & Nutritious Meal Support" },
@@ -70,7 +76,7 @@ export const serviceAreas: ServiceArea[] = [
   { name: "Melekating", lat: 26.3752, lng: 92.7112, district: "Nagaon", description: "Youth Digital Literacy Hub" }
 ];
 
-export const galleryItems: GalleryItem[] = [
+const rawGalleryItems: GalleryItem[] = [
   {
     id: "img_1",
     src: "/ngo_images/WhatsApp_Image_2026-07-13_at_3.01.09_PM.jpeg",
@@ -205,6 +211,11 @@ export const galleryItems: GalleryItem[] = [
     caption: "Gifting utility kits to lower-income community families, restoring joy, dignity, and startup relief for newlywed couples in central Assam."
   }
 ];
+
+export const galleryItems: GalleryItem[] = rawGalleryItems.map(item => ({
+  ...item,
+  src: base64Images[item.src] || item.src
+}));
 
 export const team: TeamMember[] = [
   {
