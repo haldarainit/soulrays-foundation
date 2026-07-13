@@ -36,40 +36,8 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
 
-  // NGO Image Customizer states
-  const [customImages, setCustomImages] = useState<Record<string, string>>(() => {
-    if (typeof window === 'undefined') return {};
-    try {
-      const saved = localStorage.getItem('soulrays_custom_images');
-      return saved ? JSON.parse(saved) : {};
-    } catch (e) {
-      return {};
-    }
-  });
-
-  const handleUpdateImages = (updated: Record<string, string>) => {
-    setCustomImages(updated);
-    if (typeof window !== 'undefined') {
-      localStorage.setItem('soulrays_custom_images', JSON.stringify(updated));
-    }
-  };
-
-  const handleResetImages = () => {
-    setCustomImages({});
-    if (typeof window !== 'undefined') {
-      localStorage.removeItem('soulrays_custom_images');
-    }
-  };
-
-  const activePrograms = programs.map(prog => ({
-    ...prog,
-    image: customImages[`program_${prog.id}`] || prog.image
-  }));
-
-  const activeGalleryItems = galleryItems.map(item => ({
-    ...item,
-    src: customImages[`gallery_${item.id}`] || item.src
-  }));
+  const activePrograms = programs;
+  const activeGalleryItems = galleryItems;
 
   const [selectedProgram, setSelectedProgram] = useState<typeof programs[0] | null>(null);
   const [complianceDoc, setComplianceDoc] = useState<'cin' | '80g' | '12a' | 'darpan' | null>(null);
@@ -333,7 +301,7 @@ export default function App() {
                 {/* Prime Hero Image - Brahmaputra Landscape representing Assam */}
                 <div className="relative rounded-3xl overflow-hidden border-4 border-white shadow-2xl aspect-4/3 bg-emerald-950">
                   <img
-                    src={customImages['hero'] || "/ngo_images/WhatsApp_Image_2026-07-13_at_3.07.39_PM.jpeg"}
+                    src="/ngo_images/WhatsApp_Image_2026-07-13_at_3.07.39_PM.jpeg"
                     alt="Scenic view of rural Assam village at sunrise"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover"
@@ -521,7 +489,7 @@ export default function App() {
               {/* Image Banner */}
               <div className="relative aspect-video w-full bg-emerald-950 shrink-0">
                 <img
-                  src={customImages[`program_${selectedProgram.id}`] || selectedProgram.image}
+                  src={selectedProgram.image}
                   alt={selectedProgram.title}
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
