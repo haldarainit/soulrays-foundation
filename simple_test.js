@@ -1,0 +1,1 @@
+console.log("HELLO WORLD DIRECT FROM NODE");

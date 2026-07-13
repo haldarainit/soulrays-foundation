@@ -1,0 +1,6 @@
+{
+  "name": "Soulrays Social Foundation",
+  "description": "Serving rural Assam with dignity, health and hope. Registered Section 8 non-profit supporting rural health, nutrition, education, and social welfare in Nagaon, Assam.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
