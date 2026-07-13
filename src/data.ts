@@ -15,7 +15,11 @@ export const metadata: OrgMetadata = {
   email: "pradipsarkar1168@gmail.com",
   phone: "+91 93873 16621",
   reg12A: "Provisionally registered (AY 2026-27 to 2028-29)",
-  reg80G: "Provisionally registered (AY 2026-27 to 2028-29)"
+  reg80G: "Provisionally registered (AY 2026-27 to 2028-29)",
+  csrNumber: "CSR00098802",
+  darpanRegDate: "17-04-2025",
+  username: "soulrays",
+  csrEmail: "bazrangbalicredofin@gmail.com"
 };
 
 const rawPrograms: Program[] = [

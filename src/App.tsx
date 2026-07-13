@@ -24,7 +24,11 @@ import {
   Info,
   ShieldCheck,
   UserCheck,
-  Users
+  Users,
+  Building2,
+  ExternalLink,
+  FileSpreadsheet,
+  FileCheck
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { metadata, programs, team, serviceAreas, galleryItems } from './data';
@@ -42,6 +46,7 @@ export default function App() {
 
   const [selectedProgram, setSelectedProgram] = useState<typeof programs[0] | null>(null);
   const [complianceDoc, setComplianceDoc] = useState<'cin' | '80g' | '12a' | 'darpan' | null>(null);
+  const [complianceTab, setComplianceTab] = useState<'mca' | 'darpan' | 'csr'>('mca');
   
   // Contact Form States
   const [name, setName] = useState('');
@@ -401,6 +406,393 @@ export default function App() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* 3.5 CSR COMPLIANCE & REGULATORY AUDIT HUB */}
+      <section className="py-20 bg-stone-50/50 border-y border-stone-200/50 relative" id="csr-compliance">
+        <div className="absolute inset-0 bg-[radial-gradient(#05966904_1px,transparent_1px)] [background-size:20px_20px] pointer-events-none"></div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          
+          <div className="max-w-3xl mx-auto text-center space-y-4 mb-16">
+            <span className="text-xs font-bold text-emerald-800 uppercase tracking-widest bg-emerald-100/80 px-3.5 py-1.5 rounded-full">
+              CSR & Regulatory Compliance
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 font-display tracking-tight">
+              Corporate Social Responsibility Audit & Compliance
+            </h2>
+            <p className="text-sm text-gray-600 leading-relaxed max-w-xl mx-auto">
+              Soulrays Social Foundation maintains 100% regulatory compliance with the Government of India. Verified records are available below for corporate due diligence, board audits, and CSR grant approvals.
+            </p>
+            <div className="w-16 h-1.5 bg-amber-500 mx-auto rounded-full"></div>
+          </div>
+
+          {/* Compliance Credentials Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+            
+            <div className="bg-white p-6 rounded-2xl border border-gray-150/80 shadow-xs hover:shadow-md transition-all">
+              <div className="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-700 mb-4">
+                <Award className="w-5 h-5" />
+              </div>
+              <span className="text-[10px] uppercase font-bold text-emerald-800 tracking-wider">MCA CSR REGISTRATION</span>
+              <h3 className="text-md font-mono font-bold text-gray-900 mt-1 select-all">{metadata.csrNumber}</h3>
+              <p className="text-xs text-gray-500 mt-2 leading-relaxed">
+                Approved by Ministry of Corporate Affairs under Section 135 of Companies Act, 2013 for active CSR funding.
+              </p>
+            </div>
+
+            <div className="bg-white p-6 rounded-2xl border border-gray-150/80 shadow-xs hover:shadow-md transition-all">
+              <div className="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-700 mb-4">
+                <ShieldCheck className="w-5 h-5" />
+              </div>
+              <span className="text-[10px] uppercase font-bold text-emerald-800 tracking-wider">NITI AAYOG NGO DARPAN</span>
+              <h3 className="text-md font-mono font-bold text-gray-900 mt-1 select-all">{metadata.darpanId}</h3>
+              <p className="text-xs text-gray-500 mt-2 leading-relaxed">
+                NITI Aayog Unique ID verified state-wide for child nutrition, healthcare, and skill development programs.
+              </p>
+            </div>
+
+            <div className="bg-white p-6 rounded-2xl border border-gray-150/80 shadow-xs hover:shadow-md transition-all">
+              <div className="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-700 mb-4">
+                <Building2 className="w-5 h-5" />
+              </div>
+              <span className="text-[10px] uppercase font-bold text-emerald-800 tracking-wider">SECTION 8 INCORPORATION</span>
+              <h3 className="text-md font-mono font-bold text-gray-900 mt-1 select-all">{metadata.cin}</h3>
+              <p className="text-xs text-gray-500 mt-2 leading-relaxed">
+                Registered under Registrar of Companies/MCA as a licensed non-profit company with license {metadata.licenceNum}.
+              </p>
+            </div>
+
+            <div className="bg-white p-6 rounded-2xl border border-gray-150/80 shadow-xs hover:shadow-md transition-all">
+              <div className="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-700 mb-4">
+                <FileCheck className="w-5 h-5" />
+              </div>
+              <span className="text-[10px] uppercase font-bold text-emerald-800 tracking-wider">TAX EXEMPTION STATUS</span>
+              <h3 className="text-md font-bold text-emerald-800 mt-1">12A & 80G Active</h3>
+              <p className="text-xs text-gray-500 mt-2 leading-relaxed">
+                Provisionally registered with Income Tax Department (AY 2026-27 to 2028-29) for standard donor tax relief.
+              </p>
+            </div>
+
+          </div>
+
+          {/* Interactive Compliance Database Profile Card */}
+          <div className="bg-white rounded-3xl border border-gray-200/60 shadow-lg overflow-hidden grid grid-cols-1 lg:grid-cols-12 mb-10">
+            
+            {/* Sidebar Controller */}
+            <div className="lg:col-span-4 bg-emerald-950 p-6 sm:p-8 text-white flex flex-col justify-between">
+              <div className="space-y-6">
+                <div>
+                  <div className="inline-flex items-center gap-1.5 text-xs text-amber-400 font-bold tracking-wide uppercase bg-white/10 px-3 py-1 rounded-full mb-3">
+                    <span className="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse"></span>
+                    Verified Govt. Portal Sync
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-bold font-display leading-tight">NGO Regulatory Audit Hub</h3>
+                  <p className="text-xs text-emerald-200/75 mt-2 leading-relaxed">
+                    Toggle the tabs to review direct transcription records retrieved from the MCA CSR registry, NITI Aayog database, and Schedule VII focus areas.
+                  </p>
+                </div>
+
+                {/* Tab buttons stack */}
+                <div className="space-y-2.5">
+                  <button
+                    onClick={() => setComplianceTab('mca')}
+                    className={`w-full flex items-center gap-3 p-3 rounded-xl transition-all font-semibold text-xs text-left border cursor-pointer ${
+                      complianceTab === 'mca'
+                        ? 'bg-amber-500 border-amber-500 text-emerald-950 shadow-md'
+                        : 'bg-emerald-900/40 border-emerald-850/40 hover:bg-emerald-900/70 text-emerald-100'
+                    }`}
+                  >
+                    <Building2 className="w-4 h-4 shrink-0" />
+                    <span>MCA CSR Portal Profile</span>
+                  </button>
+
+                  <button
+                    onClick={() => setComplianceTab('darpan')}
+                    className={`w-full flex items-center gap-3 p-3 rounded-xl transition-all font-semibold text-xs text-left border cursor-pointer ${
+                      complianceTab === 'darpan'
+                        ? 'bg-amber-500 border-amber-500 text-emerald-950 shadow-md'
+                        : 'bg-emerald-900/40 border-emerald-850/40 hover:bg-emerald-900/70 text-emerald-100'
+                    }`}
+                  >
+                    <ShieldCheck className="w-4 h-4 shrink-0" />
+                    <span>NITI Aayog NGO-DARPAN</span>
+                  </button>
+
+                  <button
+                    onClick={() => setComplianceTab('csr')}
+                    className={`w-full flex items-center gap-3 p-3 rounded-xl transition-all font-semibold text-xs text-left border cursor-pointer ${
+                      complianceTab === 'csr'
+                        ? 'bg-amber-500 border-amber-500 text-emerald-950 shadow-md'
+                        : 'bg-emerald-900/40 border-emerald-850/40 hover:bg-emerald-900/70 text-emerald-100'
+                    }`}
+                  >
+                    <FileSpreadsheet className="w-4 h-4 shrink-0" />
+                    <span>Schedule VII Alignment Matrix</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Verified Legal Seal */}
+              <div className="mt-8 pt-6 border-t border-emerald-800/50 flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full border border-emerald-800/80 flex items-center justify-center bg-emerald-900/20 text-amber-400 shrink-0">
+                  <FileCheck className="w-5 h-5" />
+                </div>
+                <div>
+                  <h4 className="text-[10px] font-bold text-gray-400 tracking-wider uppercase">CSR AUDIT READY</h4>
+                  <p className="text-xs font-semibold text-white mt-0.5">Section 8 Licensed Non-Profit</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Tab Details Content */}
+            <div className="lg:col-span-8 p-6 sm:p-8 bg-white flex flex-col justify-between">
+              
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={complianceTab}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.15 }}
+                  className="space-y-6"
+                >
+                  {/* MCA TAB */}
+                  {complianceTab === 'mca' && (
+                    <div className="space-y-4">
+                      <div className="border-b border-gray-100 pb-3 flex items-center justify-between">
+                        <h4 className="text-xs font-extrabold text-emerald-900 uppercase tracking-widest">
+                          Ministry of Corporate Affairs Verified Profile
+                        </h4>
+                        <span className="text-[10px] font-bold bg-green-50 text-green-700 px-2 py-0.5 rounded border border-green-200">
+                          Status: Active
+                        </span>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
+                        <div className="space-y-1">
+                          <span className="text-[10px] font-bold text-gray-400 uppercase">Official Legal Name</span>
+                          <p className="text-xs font-bold text-gray-900">{metadata.name}</p>
+                        </div>
+                        
+                        <div className="space-y-1">
+                          <span className="text-[10px] font-bold text-gray-400 uppercase">CSR Registration No</span>
+                          <p className="text-xs font-mono font-bold text-gray-900 select-all">{metadata.csrNumber}</p>
+                        </div>
+
+                        <div className="space-y-1">
+                          <span className="text-[10px] font-bold text-gray-400 uppercase">Corporate Identity No (CIN)</span>
+                          <p className="text-xs font-mono font-bold text-gray-900 select-all">{metadata.cin}</p>
+                        </div>
+
+                        <div className="space-y-1">
+                          <span className="text-[10px] font-bold text-gray-400 uppercase">Date of Incorporation</span>
+                          <p className="text-xs font-semibold text-gray-900">26 March 2025</p>
+                        </div>
+
+                        <div className="space-y-1">
+                          <span className="text-[10px] font-bold text-gray-400 uppercase">Industry Class & Type</span>
+                          <p className="text-xs font-semibold text-gray-900">Section 8 Company (Non-Profit Company Limited by Shares)</p>
+                        </div>
+
+                        <div className="space-y-1">
+                          <span className="text-[10px] font-bold text-gray-400 uppercase">Permanent Account Number (PAN)</span>
+                          <p className="text-xs font-mono font-bold text-gray-900 select-all">{metadata.pan}</p>
+                        </div>
+
+                        <div className="space-y-1">
+                          <span className="text-[10px] font-bold text-gray-400 uppercase">Registered Portal Username</span>
+                          <p className="text-xs font-semibold text-emerald-800 font-mono">{metadata.username}</p>
+                        </div>
+
+                        <div className="space-y-1">
+                          <span className="text-[10px] font-bold text-gray-400 uppercase">Official CSR Email</span>
+                          <p className="text-xs font-semibold text-gray-900 select-all">{metadata.csrEmail}</p>
+                        </div>
+                      </div>
+
+                      <div className="bg-stone-50 p-3.5 rounded-xl border border-stone-200/60 mt-4 flex items-start gap-2.5">
+                        <Info className="w-4 h-4 text-emerald-800 shrink-0 mt-0.5" />
+                        <p className="text-[10px] text-gray-500 leading-normal">
+                          In accordance with the MCA guidelines, this non-profit Section 8 company is incorporated to promote social welfare, education, healthcare, and rural empowerment. All funds are deployed solely toward charitable objects, verified by audited governance.
+                        </p>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* DARPAN TAB */}
+                  {complianceTab === 'darpan' && (
+                    <div className="space-y-4">
+                      <div className="border-b border-gray-100 pb-3 flex items-center justify-between">
+                        <h4 className="text-xs font-extrabold text-emerald-900 uppercase tracking-widest">
+                          NITI Aayog NGO-DARPAN Portal Transcript
+                        </h4>
+                        <span className="text-[10px] font-bold bg-green-50 text-green-700 px-2 py-0.5 rounded border border-green-200">
+                          DARPAN Registered
+                        </span>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
+                        <div className="space-y-1">
+                          <span className="text-[10px] font-bold text-gray-400 uppercase">NGO-DARPAN Unique ID</span>
+                          <p className="text-xs font-mono font-bold text-gray-900 select-all">{metadata.darpanId}</p>
+                        </div>
+
+                        <div className="space-y-1">
+                          <span className="text-[10px] font-bold text-gray-400 uppercase">DARPAN ID Registration Date</span>
+                          <p className="text-xs font-semibold text-gray-900">17 April 2025</p>
+                        </div>
+
+                        <div className="space-y-1">
+                          <span className="text-[10px] font-bold text-gray-400 uppercase">State of Registration</span>
+                          <p className="text-xs font-semibold text-gray-900">Assam (ROC - Registrar of Companies)</p>
+                        </div>
+
+                        <div className="space-y-1 text-left">
+                          <span className="text-[10px] font-bold text-gray-400 uppercase">Operational Territory</span>
+                          <p className="text-xs font-bold text-emerald-800">State: Assam (All Districts Authorized)</p>
+                        </div>
+
+                        <div className="sm:col-span-2 space-y-1">
+                          <span className="text-[10px] font-bold text-gray-400 uppercase">Primary Sectors (NITI Verified)</span>
+                          <p className="text-xs font-semibold text-gray-700 leading-relaxed">
+                            Children, Education & Literacy, Health & Family Welfare, Human Rights, Women's Development & Empowerment.
+                          </p>
+                        </div>
+
+                        <div className="sm:col-span-2 space-y-1">
+                          <span className="text-[10px] font-bold text-gray-400 uppercase">Secondary Activity Scope (DARPAN Registered)</span>
+                          <p className="text-[11px] text-gray-500 leading-relaxed font-mono">
+                            Sports, Tourism, Tribal Affairs, Vocational Training, Water Resources, Skill Development, Animal Welfare, Rural Development & Poverty Alleviation.
+                          </p>
+                        </div>
+
+                        <div className="sm:col-span-2 space-y-1.5 border-t border-gray-100 pt-3">
+                          <span className="text-[10px] font-bold text-gray-400 uppercase">Office Bearers & Registered Trustees</span>
+                          <div className="grid grid-cols-3 gap-2 text-center mt-1">
+                            <div className="bg-emerald-50/50 p-2 rounded-lg border border-emerald-100/60">
+                              <span className="block text-[10px] font-bold text-gray-950">Pradip Sarkar</span>
+                              <span className="block text-[8px] text-emerald-800 font-bold uppercase mt-0.5">President</span>
+                            </div>
+                            <div className="bg-emerald-50/50 p-2 rounded-lg border border-emerald-100/60">
+                              <span className="block text-[10px] font-bold text-gray-950">Papri Sarkar</span>
+                              <span className="block text-[8px] text-emerald-800 font-bold uppercase mt-0.5">Secretary</span>
+                            </div>
+                            <div className="bg-emerald-50/50 p-2 rounded-lg border border-emerald-100/60">
+                              <span className="block text-[10px] font-bold text-gray-950">Renu Bala Das</span>
+                              <span className="block text-[8px] text-emerald-800 font-bold uppercase mt-0.5">Treasurer</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="sm:col-span-2 space-y-1 text-left">
+                          <span className="text-[10px] font-bold text-gray-400 uppercase">Registered Office Coordinates</span>
+                          <p className="text-xs font-semibold text-gray-600 font-mono leading-relaxed">{metadata.address}</p>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* CSR TAB */}
+                  {complianceTab === 'csr' && (
+                    <div className="space-y-4">
+                      <div className="border-b border-gray-100 pb-3 flex items-center justify-between">
+                        <h4 className="text-xs font-extrabold text-emerald-900 uppercase tracking-widest">
+                          Schedule VII Alignment Matrix (Companies Act 2013)
+                        </h4>
+                        <span className="text-[10px] font-bold bg-amber-50 text-amber-800 px-2 py-0.5 rounded border border-amber-200">
+                          CSR Eligible
+                        </span>
+                      </div>
+
+                      <div className="space-y-3 max-h-[300px] overflow-y-auto pr-1">
+                        
+                        <div className="p-3.5 bg-stone-50 rounded-xl border border-stone-150/60 flex items-start gap-3">
+                          <div className="w-2.5 h-2.5 bg-amber-500 rounded-full mt-1 shrink-0"></div>
+                          <div>
+                            <span className="text-[10px] font-bold text-gray-400 uppercase block">MCA SCHEDULE VII clause (i) • Health, Malnutrition & Hunger</span>
+                            <p className="text-xs font-bold text-gray-900 mt-0.5">Eradicating Hunger, Malnutrition & Healthcare Programs</p>
+                            <p className="text-[11px] text-gray-600 mt-1 leading-normal">
+                              Directly maps to our <strong className="text-emerald-900 font-semibold">Medical Camps</strong> (free diagnosis, health check-ups, diagnostics, medicines) and <strong className="text-emerald-900 font-semibold">Nutritious Meals</strong> (serving hot, nutritious lunches to combat childhood malnutrition and anemia in Assam villages).
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="p-3.5 bg-stone-50 rounded-xl border border-stone-150/60 flex items-start gap-3">
+                          <div className="w-2.5 h-2.5 bg-amber-500 rounded-full mt-1 shrink-0"></div>
+                          <div>
+                            <span className="text-[10px] font-bold text-gray-400 uppercase block">MCA SCHEDULE VII clause (ii) • Education & Livelihood Skills</span>
+                            <p className="text-xs font-bold text-gray-900 mt-0.5">Promoting Education & Vocational Digital Skills</p>
+                            <p className="text-[11px] text-gray-600 mt-1 leading-normal">
+                              Directly maps to our <strong className="text-emerald-900 font-semibold">Youth Digital Literacy Hub</strong> (conducting basic IT courses and coding lessons) and primary school distribution drives (donating school bags, educational kits, notebooks).
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="p-3.5 bg-stone-50 rounded-xl border border-stone-150/60 flex items-start gap-3">
+                          <div className="w-2.5 h-2.5 bg-amber-500 rounded-full mt-1 shrink-0"></div>
+                          <div>
+                            <span className="text-[10px] font-bold text-gray-400 uppercase block">MCA SCHEDULE VII clause (iii) • Women Empowerment & Gender Equality</span>
+                            <p className="text-xs font-bold text-gray-900 mt-0.5">Promoting Gender Equality & Empowering Underprivileged Women</p>
+                            <p className="text-[11px] text-gray-600 mt-1 leading-normal">
+                              Directly maps to our <strong className="text-emerald-900 font-semibold">Dignity Support Schemes</strong> (providing essential wedding items and support to low-income, Below Poverty Line (BPL) families to prevent child marriage and promote rural dignity).
+                            </p>
+                          </div>
+                        </div>
+
+                      </div>
+                    </div>
+                  )}
+                </motion.div>
+              </AnimatePresence>
+
+              {/* Action Button Links to Transcripts */}
+              <div className="mt-8 pt-5 border-t border-gray-150/60 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div className="flex items-center gap-2 text-xs text-gray-500">
+                  <Info className="w-4 h-4 text-emerald-800 shrink-0" />
+                  <span>Click to inspect verified transcripts of original Government certificates:</span>
+                </div>
+                <div className="flex flex-wrap gap-2 w-full sm:w-auto">
+                  <button
+                    onClick={() => setComplianceDoc('cin')}
+                    className="px-3 py-1.5 bg-gray-100 hover:bg-emerald-50 hover:text-emerald-900 text-gray-700 text-[10px] font-bold rounded-lg border border-gray-200 transition-all cursor-pointer flex items-center gap-1 shrink-0"
+                  >
+                    View CIN License <ArrowUpRight className="w-3 h-3" />
+                  </button>
+                  <button
+                    onClick={() => setComplianceDoc('darpan')}
+                    className="px-3 py-1.5 bg-gray-100 hover:bg-emerald-50 hover:text-emerald-900 text-gray-700 text-[10px] font-bold rounded-lg border border-gray-200 transition-all cursor-pointer flex items-center gap-1 shrink-0"
+                  >
+                    View DARPAN Registry <ArrowUpRight className="w-3 h-3" />
+                  </button>
+                  <button
+                    onClick={() => setComplianceDoc('80g')}
+                    className="px-3 py-1.5 bg-gray-100 hover:bg-emerald-50 hover:text-emerald-900 text-gray-700 text-[10px] font-bold rounded-lg border border-gray-200 transition-all cursor-pointer flex items-center gap-1 shrink-0"
+                  >
+                    View 80G Certificate <ArrowUpRight className="w-3 h-3" />
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          {/* CSR Partner Call to Action Panel */}
+          <div className="bg-gradient-to-br from-emerald-900 to-emerald-950 p-6 sm:p-8 rounded-3xl border border-emerald-800 text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-md">
+            <div className="space-y-1 text-center sm:text-left">
+              <h4 className="text-md sm:text-lg font-bold font-display tracking-tight">Initiate a Corporate Social Responsibility Partnership</h4>
+              <p className="text-xs text-emerald-200/80 leading-relaxed max-w-xl">
+                We design tailored CSR interventions matching Schedule VII directives, complete with robust reporting frameworks, GPS field tags, and audited impact statements.
+              </p>
+            </div>
+            <a 
+              href="#contact"
+              className="px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-emerald-950 text-xs font-bold rounded-xl transition-all shadow-md shrink-0 flex items-center gap-2"
+            >
+              Contact CSR Officer <ChevronRight className="w-4 h-4" />
+            </a>
+          </div>
+
         </div>
       </section>
 

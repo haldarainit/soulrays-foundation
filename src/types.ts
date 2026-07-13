@@ -47,4 +47,8 @@ export interface OrgMetadata {
   phone: string;
   reg12A: string;
   reg80G: string;
+  csrNumber?: string;
+  darpanRegDate?: string;
+  username?: string;
+  csrEmail?: string;
 }
