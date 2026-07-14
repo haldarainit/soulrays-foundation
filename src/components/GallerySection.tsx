@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { GalleryItem } from '../types';
 import { Maximize2, X, ChevronLeft, ChevronRight, Image as ImageIcon } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { getImageOverlayText } from '../data';
 
 interface GallerySectionProps {
   items?: GalleryItem[];
@@ -92,6 +93,14 @@ export default function GallerySection({ items }: GallerySectionProps) {
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-108"
                 />
+
+                {/* Watermark Overlay */}
+                <div className="absolute top-3 right-3 z-10 bg-emerald-950/85 backdrop-blur-sm px-2 py-1 rounded-lg text-[9px] font-bold text-white tracking-wider border border-emerald-500/20 shadow-sm flex items-center gap-1 uppercase font-mono">
+                  <span className="w-1 h-1 rounded-full bg-amber-400 animate-pulse"></span>
+                  <span className="text-amber-400 font-extrabold">{getImageOverlayText(item.src).company}</span>
+                  <span className="text-emerald-500">•</span>
+                  <span>{getImageOverlayText(item.src).location}</span>
+                </div>
                 
                 {/* Black Overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-emerald-950/80 via-emerald-950/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
@@ -170,6 +179,14 @@ export default function GallerySection({ items }: GallerySectionProps) {
                   referrerPolicy="no-referrer"
                   className="max-h-[70vh] max-w-full object-contain mx-auto"
                 />
+
+                {/* Watermark Overlay */}
+                <div className="absolute top-4 right-4 z-10 bg-emerald-950/85 backdrop-blur-sm px-2.5 py-1 rounded-lg text-[10px] font-bold text-white tracking-widest border border-emerald-500/20 shadow-md flex items-center gap-1.5 uppercase font-mono">
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                  <span className="text-amber-400 font-extrabold">{getImageOverlayText(filteredItems[lightboxIndex].src).company}</span>
+                  <span className="text-emerald-500">•</span>
+                  <span>{getImageOverlayText(filteredItems[lightboxIndex].src).location}</span>
+                </div>
               </motion.div>
 
               {/* Right Control */}

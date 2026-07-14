@@ -31,7 +31,7 @@ import {
   FileCheck
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { metadata, programs, team, serviceAreas, galleryItems } from './data';
+import { metadata, programs, team, serviceAreas, galleryItems, getImageOverlayText } from './data';
 import { base64Images } from './images';
 import InteractiveMap from './components/InteractiveMap';
 import DonationPanel from './components/DonationPanel';
@@ -312,6 +312,14 @@ export default function App() {
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover"
                   />
+
+                  {/* Watermark Overlay */}
+                  <div className="absolute top-4 right-4 z-10 bg-emerald-950/85 backdrop-blur-sm px-3 py-1.5 rounded-xl text-[10px] sm:text-xs font-bold text-white tracking-widest border border-emerald-500/20 shadow-md flex items-center gap-2 uppercase font-mono">
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span className="text-amber-400 font-extrabold">{getImageOverlayText("/ngo_images/WhatsApp_Image_2026-07-13_at_3.07.39_PM.jpeg").company}</span>
+                    <span className="text-emerald-500">•</span>
+                    <span>{getImageOverlayText("/ngo_images/WhatsApp_Image_2026-07-13_at_3.07.39_PM.jpeg").location}</span>
+                  </div>
                   
                   {/* Floating Overlay Badge representing mission */}
                   <div className="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur-md p-4 rounded-2xl border border-emerald-50 shadow-lg flex items-center gap-3">
@@ -830,8 +838,15 @@ export default function App() {
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
                     />
-                    <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-md p-2 rounded-xl border border-gray-100 shadow-sm">
+                    <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-md p-2 rounded-xl border border-gray-100 shadow-sm z-10">
                       {getProgramIcon(prog.id)}
+                    </div>
+                    {/* Watermark Overlay */}
+                    <div className="absolute top-3 right-3 z-10 bg-emerald-950/85 backdrop-blur-sm px-2 py-1 rounded-lg text-[9px] font-bold text-white tracking-wider border border-emerald-500/20 shadow-sm flex items-center gap-1 uppercase font-mono">
+                      <span className="w-1 h-1 rounded-full bg-amber-400 animate-pulse"></span>
+                      <span className="text-amber-400 font-extrabold">{getImageOverlayText(prog.image).company}</span>
+                      <span className="text-emerald-500">•</span>
+                      <span>{getImageOverlayText(prog.image).location}</span>
                     </div>
                   </div>
 
@@ -889,12 +904,19 @@ export default function App() {
                 />
                 <button
                   onClick={() => setSelectedProgram(null)}
-                  className="absolute top-4 right-4 bg-black/60 hover:bg-black/80 p-2 rounded-full text-white cursor-pointer transition-all border border-white/15"
+                  className="absolute top-4 right-4 bg-black/60 hover:bg-black/80 p-2 rounded-full text-white cursor-pointer transition-all border border-white/15 z-10"
                 >
                   <X className="w-4 h-4" />
                 </button>
                 <div className="absolute bottom-4 left-4 bg-emerald-900/90 backdrop-blur-sm px-4 py-2 rounded-xl text-white text-xs font-bold border border-emerald-700/50">
                   Impact: {selectedProgram.impactStat}
+                </div>
+                {/* Watermark Overlay */}
+                <div className="absolute bottom-4 right-4 z-10 bg-emerald-950/85 backdrop-blur-sm px-3 py-1.5 rounded-xl text-[10px] font-bold text-white tracking-widest border border-emerald-500/20 shadow-md flex items-center gap-2 uppercase font-mono">
+                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                  <span className="text-amber-400 font-extrabold">{getImageOverlayText(selectedProgram.image).company}</span>
+                  <span className="text-emerald-500">•</span>
+                  <span>{getImageOverlayText(selectedProgram.image).location}</span>
                 </div>
               </div>
 

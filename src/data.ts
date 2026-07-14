@@ -242,3 +242,17 @@ export const team: TeamMember[] = [
     bio: "Ensures absolute financial compliance, transparency, and regular reporting for our Section 8 non-profit so that every rupee donated goes directly to field impact."
   }
 ];
+
+export function getImageOverlayText(imgSrc: string): { company: string; location: string } {
+  const places = ["Nagaon", "Mahguri", "Lanka", "Gorajan", "Doboka", "Borpam Pub", "Chaitan", "Jengoni", "Boralimari", "Kaloni Jalah", "Melekating"];
+  let hash = 0;
+  const str = imgSrc || "";
+  for (let i = 0; i < str.length; i++) {
+    hash = str.charCodeAt(i) + ((hash << 5) - hash);
+  }
+  const index = Math.abs(hash) % places.length;
+  return {
+    company: "Soulrays",
+    location: places[index]
+  };
+}
